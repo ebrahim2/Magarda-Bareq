@@ -697,6 +697,71 @@
             color: #0369a1 !important;
         }
         body.v77-classic-tabs #v77-classic-nav-wrap { display: block !important; }
+
+        /* v7.9: تنسيق فخم للملخص التنفيذي + لوحة المحاور الـ 5 في العرض التنفيذي */
+        #v79-exec-zones-panel { display: none; }
+        body.v7-exec-mode #v79-exec-zones-panel { display: block !important; }
+        body.v7-exec-mode #v77-ov-map-bar { display: none !important; }
+        body.v7-exec-mode #section-gis-map { display: block !important; }
+
+        .eb-lux-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0c4a6e 100%);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+        }
+        .eb-axis-card {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(11, 17, 32, 0.98));
+            border-radius: 16px;
+            padding: 14px 12px;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .eb-axis-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); }
+
+        html.light-theme #exec-brief-modal .exec-brief-card {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+        }
+        html.light-theme #exec-brief-modal .eb-hdr-bar {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0369a1 100%) !important;
+            border-color: #0284c7 !important;
+        }
+        html.light-theme #exec-brief-modal .eb-hdr-bar h3,
+        html.light-theme #exec-brief-modal .eb-hdr-bar p {
+            color: #ffffff !important;
+        }
+        html.light-theme #exec-brief-modal .eb-hdr-btn {
+            background: rgba(255, 255, 255, 0.14) !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.35) !important;
+        }
+        html.light-theme #exec-brief-modal .eb-hdr-btn:hover {
+            background: rgba(255, 255, 255, 0.26) !important;
+        }
+        html.light-theme .eb-lux-hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 60%, #eef2ff 100%) !important;
+            border-color: #bae6fd !important;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+        }
+        html.light-theme .eb-axis-card {
+            background: #ffffff !important;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+        }
+        html.light-theme #v79-exec-zones-panel {
+            background: linear-gradient(to left, #ffffff, #f0f9ff) !important;
+            border-color: #7dd3fc !important;
+        }
+        .ep-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .ep-kpis-5 {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 7px;
+            margin-bottom: 9px;
+        }
 </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200">
@@ -726,7 +791,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
                             <h1 class="text-sm sm:text-base font-black text-white tracking-tight truncate group-hover:text-sky-300 transition-colors">راصد الشبكة</h1>
-                            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 shrink-0">v7.8</span>
+                            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 shrink-0">v7.9.1</span>
                         </div>
                         <div class="flex items-center gap-1.5 text-[10.5px] text-gray-400 truncate">
                             <span id="v77-active-tab-pill" class="text-emerald-400 font-bold truncate">النظرة الشاملة</span>
@@ -827,7 +892,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 text-[11px] pt-1 border-t border-[#1e293b]/70">
                     <span id="v7-freshness-badge" class="inline-flex items-center gap-1.5 text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-300 border border-emerald-500/30">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span id="v7-freshness-text">آخر تحديث: v7.8 (قسري MV/LV فقط)</span>
+                        <span id="v7-freshness-text">آخر تحديث: v7.9.1 (إصلاح فوري وتشغيل سريع)</span>
                     </span>
                     <span id="v7-chip-month" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-violet-500/12 border border-violet-500/30 text-violet-300 font-bold">
                         <span id="v7-chip-month-txt">الفترة: كل 2026</span>
@@ -1051,7 +1116,7 @@
                 <i data-lucide="activity" class="w-4 h-4"></i>
             </div>
             <span class="text-sm sm:text-base font-black text-white">راصد الشبكة — العرض التنفيذي</span>
-            <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40">v7.8</span>
+            <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40">v7.9.1</span>
             <span id="v7-exec-scope-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#131c31] border border-[#1e293b] text-emerald-300">النطاق: القطاع بالكامل</span>
             <span id="v7-exec-freshness" class="text-[10.5px] font-semibold text-gray-400 hidden md:inline"></span>
         </div>
@@ -1060,9 +1125,13 @@
                 <i data-lucide="sun-moon" class="w-3.5 h-3.5"></i>
                 <span>تبديل المظهر</span>
             </button>
+            <button type="button" onclick="scrollToExecZonesPanel()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/45 text-xs font-extrabold cursor-pointer">
+                <i data-lucide="radar" class="w-3.5 h-3.5"></i>
+                <span>نطاق الزونات والخريطة (5 محاور)</span>
+            </button>
             <button type="button" onclick="openExecutiveBriefModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/40 text-xs font-bold cursor-pointer">
                 <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
-                <span>ورقة الاجتماع A4</span>
+                <span>الملخص التنفيذي A4</span>
             </button>
             <button type="button" onclick="toggleExecutiveMode(false)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/45 text-xs font-extrabold cursor-pointer">
                 <i data-lucide="minimize-2" class="w-3.5 h-3.5"></i>
@@ -1140,14 +1209,14 @@
                 <div class="flex items-start justify-between">
                     <div>
                         <p class="text-xs font-bold text-gray-400 group-hover:text-sky-300 transition-colors">بلاغات الأعطال LV</p>
-                        <div class="flex items-baseline gap-1.5 mt-1.5"><h2 id="kpi-outages-total" class="text-2xl font-black text-white">32,249</h2><span id="kpi-delta-out" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md"></span></div>
+                        <div class="flex items-baseline gap-1.5 mt-1.5"><h2 id="kpi-outages-total" class="text-2xl font-black text-white">29,088</h2><span id="kpi-delta-out" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md"></span></div>
                     </div>
                     <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
                         <i data-lucide="zap-off" class="w-5 h-5"></i>
                     </div>
                 </div>
                 <div class="mt-3 pt-2.5 border-t border-[#1e293b] flex items-center justify-between text-[11px]">
-                    <span id="kpi-outages-sub1" class="text-gray-400">المجاردة: 19,438 | بارق: 12,811</span>
+                    <span id="kpi-outages-sub1" class="text-gray-400">المجاردة: 16,662 | بارق: 12,426</span>
                     <span id="kpi-outages-pct" class="font-bold text-sky-400 bg-sky-500/10 px-1.5 py-0.5 rounded">100%</span>
                 </div>
             </div>
@@ -1178,7 +1247,7 @@
                     <div>
                         <p class="text-xs font-bold text-gray-400 group-hover:text-emerald-300 transition-colors">شكاوى المشتركين</p>
                         <div class="flex items-baseline gap-1.5 mt-1.5">
-                            <h2 id="kpi-cmp-total" class="text-2xl font-black text-white">1,710</h2><span id="kpi-delta-cmp" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md"></span>
+                            <h2 id="kpi-cmp-total" class="text-2xl font-black text-white">648</h2><span id="kpi-delta-cmp" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md"></span>
                             <span class="text-xs font-bold text-emerald-400">شكوى</span>
                         </div>
                     </div>
@@ -1198,7 +1267,7 @@
                     <div>
                         <p class="text-xs font-bold text-gray-400 group-hover:text-amber-300 transition-colors">المعايير المضمونة</p>
                         <div class="flex items-baseline gap-1.5 mt-1.5">
-                            <h2 id="kpi-std-total" class="text-2xl font-black text-white">6,242</h2><span id="kpi-delta-std" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md"></span>
+                            <h2 id="kpi-std-total" class="text-2xl font-black text-white">9,694</h2><span id="kpi-delta-std" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md"></span>
                             <span class="text-xs font-bold text-amber-400">مخالفة</span>
                         </div>
                     </div>
@@ -2757,6 +2826,64 @@
         <!-- قسم التبويب 6: الخريطة الجغرافية التفاعلية (GIS Map) مع أدوات التحديد والحذف -->
         <!-- ===================================================================== -->
         
+
+        <!-- لوحة العرض التنفيذي المضافة: ملخص المحاور الـ 5 داخل نطاق الزون + تحكم سريع (صورة 2 — v7.9) -->
+        <section id="v79-exec-zones-panel" data-no-v7-collapse="1" class="bg-gradient-to-l from-[#131c31] via-[#131c31] to-cyan-950/35 border border-cyan-400/45 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-cyan-500/25 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/45 flex items-center justify-center text-cyan-300 shrink-0">
+                        <i data-lucide="radar" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="v79-exec-zone-title" class="text-sm sm:text-base font-black text-white">🎯 ملخص نطاق الزونات والخريطة التفاعلية (المحاور الـ 5 القسرية)</h3>
+                        <p id="v79-exec-zone-sub" class="text-[11px] text-gray-300">يعرض الأرقام الحية لما بداخل نطاق الزون المحدد فقط أو للقطاع بالكامل فوق الخريطة مباشرة</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-extrabold cursor-pointer select-none">
+                        <input type="checkbox" id="v79-exec-chk-isolate" onchange="toggleZoneScopeIsolation(this.checked)" class="accent-cyan-400 w-4 h-4 cursor-pointer">
+                        <span>🎯 ما بداخل الزون فقط</span>
+                    </label>
+                    <select id="v79-exec-sel-zone" onchange="quickIsolateZoneFromSelect(this.value)" class="bg-[#0b1120] border border-cyan-500/40 rounded-xl px-2.5 py-1.5 text-[11px] text-cyan-200 font-bold outline-none cursor-pointer max-w-[195px]">
+                        <option value="">اختر زوناً لعزله...</option>
+                    </select>
+                    <button type="button" onclick="addPreset5KmZone('المجاردة', 19.1235, 41.9110)" class="px-2.5 py-1.5 rounded-xl bg-[#0b1120] hover:bg-sky-500/20 text-sky-300 border border-sky-500/35 text-[11px] font-bold cursor-pointer">+ زون 5 كم المجاردة</button>
+                    <button type="button" onclick="addPreset5KmZone('بارق', 18.9380, 41.9460)" class="px-2.5 py-1.5 rounded-xl bg-[#0b1120] hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold cursor-pointer">+ بارق</button>
+                    <button type="button" onclick="addPreset5KmZone('سبت الجارة', 19.1280, 41.5850)" class="px-2.5 py-1.5 rounded-xl bg-[#0b1120] hover:bg-amber-500/20 text-amber-300 border border-amber-500/35 text-[11px] font-bold cursor-pointer">+ سبت الجارة</button>
+                    <button type="button" onclick="exportInsideZoneExcel()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/45 text-[11px] font-extrabold cursor-pointer">📊 Excel</button>
+                </div>
+            </div>
+
+            <!-- بطاقات المحاور الخمسة (مطابقة لتصميم صورة 2 بوضوح عالٍ) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-center">
+                <div class="eb-axis-card border border-fuchsia-500/40">
+                    <span class="text-xs font-extrabold text-fuchsia-300 block">انقطاعات MV قسري</span>
+                    <strong id="v79-ez-mv-cnt" class="text-3xl font-black text-white font-mono block my-1">0</strong>
+                    <span id="v79-ez-mv-sub" class="text-[11px] text-gray-400 font-semibold block">0 مغذي داخل النطاق</span>
+                </div>
+                <div class="eb-axis-card border border-amber-500/40">
+                    <span class="text-xs font-extrabold text-amber-300 block">أعطال LV (بؤر FL)</span>
+                    <strong id="v79-ez-lv-cnt" class="text-3xl font-black text-amber-300 font-mono block my-1">0</strong>
+                    <span id="v79-ez-lv-sub" class="text-[11px] text-gray-400 font-semibold block">0 بؤرة أعطال FL</span>
+                </div>
+                <div class="eb-axis-card border border-sky-500/40">
+                    <span class="text-xs font-extrabold text-sky-300 block">شكاوى القسري MV/LV</span>
+                    <strong id="v79-ez-cmp-cnt" class="text-3xl font-black text-sky-300 font-mono block my-1">0</strong>
+                    <span id="v79-ez-cmp-sub" class="text-[11px] text-gray-400 font-semibold block">0 مشترك</span>
+                </div>
+                <div class="eb-axis-card border border-rose-500/40">
+                    <span class="text-xs font-extrabold text-rose-300 block">المحولات المحملة</span>
+                    <strong id="v79-ez-tr-cnt" class="text-3xl font-black text-rose-300 font-mono block my-1">0</strong>
+                    <span id="v79-ez-tr-sub" class="text-[11px] text-gray-400 font-semibold block">0 عطل مرتبط</span>
+                </div>
+                <div class="eb-axis-card border border-violet-500/40 sm:col-span-2 lg:col-span-1">
+                    <span class="text-xs font-extrabold text-violet-300 block">المعايير المضمونة MV/LV</span>
+                    <strong id="v79-ez-std-cnt" class="text-3xl font-black text-violet-300 font-mono block my-1">0</strong>
+                    <span id="v79-ez-std-sub" class="text-[11px] text-emerald-400 font-mono font-bold block">0 حساب • 0 ر.س</span>
+                </div>
+            </div>
+        </section>
+
         <!-- شريط الخريطة المدمجة على الصفحة الرئيسية (مغلق افتراضياً للتبسيط — وتفتح كاملة من تبويب الخريطة) -->
         <div id="v77-ov-map-bar" class="bg-[#131c31] border border-cyan-500/35 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-lg">
             <div class="flex items-center gap-2.5">
@@ -9393,10 +9520,6 @@
             const body = document.getElementById('exec-brief-body');
             if (!modal || !body) return;
 
-            // ضمان تحميل خطة العمل وحساب الزونات حتى لو لم تُفتح الخريطة بعد
-            if ((!Array.isArray(actionItems) || !actionItems.length) && typeof loadActionItems === 'function') {
-                loadActionItems();
-            }
             if (!LAST_STD_ZONES.length) {
                 try { renderStdRepeatZones(data); } catch (_) {}
             }
@@ -9409,7 +9532,10 @@
             const totStdGeo = data.stdFiltered.filter(s => s[3] !== null && s[4] !== null).length;
             const stdGeoPct = totStdAccs ? ((totStdGeo / totStdAccs) * 100).toFixed(1) : '0.0';
             const totCmp = data.cmpFiltered.reduce((a, c) => a + (Number(c[4]) || 0), 0);
+            const totCmpSubs = Array.isArray(data.subFiltered) ? data.subFiltered.length : 0;
             const totOut = data.outFiltered.reduce((a, o) => a + (Number(o[4]) || 0), 0);
+            const flCount = Array.isArray(data.flFiltered) ? data.flFiltered.length : 0;
+            const trOutSum = data.trFiltered.reduce((a, t) => a + (Number(t.out_total) || 0), 0);
 
             const fdrList = (typeof FEEDERS_MASTER !== 'undefined' && Array.isArray(FEEDERS_MASTER)) ? FEEDERS_MASTER : [];
             const totFdr = fdrList.length;
@@ -9420,15 +9546,36 @@
             const sjIntTot = sjFeeders.reduce((a, f) => a + (Number(f.total) || 0), 0);
             const totMvInt = data.intFiltered.length + sjIntTot;
 
+            // عدد المغذيات المتأثرة قسرياً
+            const affectedFdrSet = new Set();
+            data.intFiltered.forEach(r => affectedFdrSet.add((r[0] === 0 ? 'M:' : 'B:') + String(r[10] || '').split('/')[0].trim()));
+            sjFeeders.forEach(f => { if ((f.total || 0) > 0) affectedFdrSet.add('SJ:' + f.feeder); });
+            const mvAffectedFeeders = affectedFdrSet.size;
+
+            // بيانات الموثوقية القسرية
+            const relD = (typeof RELIABILITY_DATA !== 'undefined' && RELIABILITY_DATA) ? RELIABILITY_DATA : null;
+            const saifiF = relD?.saifi?.forced?.y2026 ?? 0.6554;
+            const saifiP = relD?.saifi?.forced?.pct ?? -47.39;
+            const saidiF = relD?.saidi?.forced?.y2026 ?? 21.238;
+            const saidiP = relD?.saidi?.forced?.pct ?? -14.52;
+            const maifiF = relD?.maifi?.total?.y2026 ?? 4.6663;
+            const maifiP = relD?.maifi?.total?.pct ?? -15.76;
+
+            // بيانات المقاولين
+            const ctdList = (typeof CONTRACTORS_DATA !== 'undefined' && Array.isArray(CONTRACTORS_DATA)) ? CONTRACTORS_DATA : [];
+            const ctdWorkersTot = ctdList.reduce((s, c) => s + (Array.isArray(c.workers) ? c.workers.length : 0), 0);
+
+            // هل هناك زون محصور نشط حالياً على الخريطة؟
+            const zoneIsoActive = !!(appState.zoneScopeOnly && window._LAST_IN_ZONE_STATS);
+            const iz = window._LAST_IN_ZONE_STATS || null;
+
             // 1) مقارنة المكاتب الثلاثة (المجاردة • بارق • سبت الجارة)
             const officesSummary = [0, 1, 2].map(offIdx => {
                 const names = ['المجاردة (4246)', 'بارق (4248)', 'سبت الجارة (4383)'];
                 const shortN = ['المجاردة', 'بارق', 'سبت الجارة'];
                 const subs = data.sbFiltered.filter(x => (x[12] || 0) === offIdx).length;
                 const fdrs = fdrList.filter(f => f.loc === shortN[offIdx]).length;
-                const mvInt = offIdx === 2
-                    ? sjIntTot
-                    : data.intFiltered.filter(r => r[0] === offIdx).length;
+                const mvInt = offIdx === 2 ? sjIntTot : data.intFiltered.filter(r => r[0] === offIdx).length;
                 const cmps = data.cmpFiltered.filter(c => c[0] === offIdx).reduce((a, c) => a + (Number(c[4]) || 0), 0);
                 const stds = data.stdFiltered.filter(s => (s[1] || 0) === offIdx);
                 const stdV = stds.reduce((a, s) => a + (Number(s[2]) || 0), 0);
@@ -9436,7 +9583,7 @@
                 return { idx: offIdx, name: names[offIdx], subs, fdrs, mvInt, cmps, stdAccs: stds.length, stdV, stdS };
             });
 
-            // 2) أخطر 5 مغذيات MV (تجميع موحد باسم المغذي لمنع انقسام B403 بين المحطتين)
+            // 2) أخطر 5 مغذيات MV قسري
             const fdrMap = {};
             data.intFiltered.forEach(r => {
                 const name = String(r[10] || '').split('/')[0].trim();
@@ -9445,227 +9592,202 @@
                 fdrMap[name].locs.add(loc);
                 fdrMap[name].cnt += 1;
             });
-            const topFeeders = Object.values(fdrMap).map(o => ({
-                name: o.name,
-                loc: Array.from(o.locs).join(' / '),
-                cnt: o.cnt
-            }));
+            const topFeeders = Object.values(fdrMap).map(o => ({ name: o.name, loc: Array.from(o.locs).join(' / '), cnt: o.cnt }));
             sjFeeders.forEach(f => topFeeders.push({ name: f.feeder, loc: 'سبت الجارة', cnt: f.total }));
             topFeeders.sort((a, b) => b.cnt - a.cnt);
             const top5Fdr = topFeeders.slice(0, 5);
 
-            // 3) أخطر 5 زونات تكرار المعايير مرتبة بالوفر المالي ثم المخالفات
+            // 3) أخطر 5 زونات تكرار المعايير
             const top5Zones = [...LAST_STD_ZONES]
                 .sort((a, b) => (b.totalSar - a.totalSar) || (b.totalViol - a.totalViol))
                 .slice(0, 5);
 
-            // 4) أخطر 5 محولات محملة (باستخدام calcTransformerRisk الصحيحة)
+            // 4) أخطر 5 محولات محملة
             const top5Tr = [...data.trFiltered]
                 .map(t => ({ ...t, _risk: calcTransformerRisk(t) }))
                 .sort((a, b) => b._risk.score - a._risk.score)
                 .slice(0, 5);
 
-            // 5) الحالات القائمة بسبت الجارة وخلاصة خطة العمل (قراءة action || title بدون undefined)
-            const ongoingSj = sjFeeders.filter(f => f.ongoing > 0);
-            const atList = (Array.isArray(actionItems) ? actionItems : []).map(x => ({
-                ...x,
-                _desc: String(x.action || x.title || 'مهمة متابعة تشغيلية').trim()
-            }));
-            const atTot = atList.length;
-            const atDone = atList.filter(x => x.status === 'مكتمل').length;
-            const atProg = atList.filter(x => x.status === 'قيد التنفيذ').length;
-            const atTodo = atTot - atDone - atProg;
-            const atPct = atTot ? Math.round((atDone / atTot) * 100) : 0;
-            const urgentOpenTasks = atList.filter(x => x.status !== 'مكتمل').slice(0, 4);
+            // بناء بطاقات المحاور الـ 5 الفاخرة (تستخدم بيانات الزون المحصور إن كان مفعلاً أو بيانات القطاع بالكامل)
+            const axesData = zoneIsoActive ? {
+                title: 'ملخص المحاور الخمسة داخل نطاق الزون المحدد فقط',
+                badge: '🎯 نطاق الزون المحصور نشط',
+                mvVal: fmt(iz.mvIncidents), mvSub: fmt(iz.mvFeeders) + ' مغذي داخل النطاق',
+                lvVal: fmt(iz.lvOutages), lvSub: fmt(iz.lvHotspots) + ' بؤرة أعطال FL',
+                cmpVal: fmt(iz.cmpCount), cmpSub: fmt(iz.cmpSubs) + ' مشترك متأثر',
+                trVal: fmt(iz.trCount), trSub: fmt(iz.trOutages) + ' عطل مرتبط',
+                stdVal: fmt(iz.stdViol), stdSub: fmt(iz.stdAccounts) + ' حساب • ' + fmt(iz.stdSar) + ' ر.س'
+            } : {
+                title: 'اختصار المحاور التشغيلية الخمسة (القسري MV و LV فقط)',
+                badge: 'النطاق: القطاع بالكامل • ' + todayStr,
+                mvVal: fmt(totMvInt), mvSub: fmt(mvAffectedFeeders) + ' مغذي متأثر (م/ب ' + data.intFiltered.length + ' • سبت ' + sjIntTot + ')',
+                lvVal: fmt(totOut), lvSub: fmt(flCount) + ' بؤرة أعطال FL رئيسية',
+                cmpVal: fmt(totCmp), cmpSub: fmt(totCmpSubs) + ' مشترك متقاطع',
+                trVal: fmt(data.trFiltered.length), trSub: fmt(trOutSum) + ' عطل مرتبط بالمحولات',
+                stdVal: fmt(totStdViol), stdSub: fmt(totStdAccs) + ' حساب • ' + fmt(totStdSar) + ' ر.س'
+            };
 
-            // 6) توزيع سجلات خارج النطاق بدقة عبر getOobCategoryKey
-            const oobTot = DELETED_ARCHIVE.length;
-            let oobSb = 0, oobStd = 0, oobTrFl = 0, oobCmp = 0;
-            DELETED_ARCHIVE.forEach(item => {
-                const k = (typeof getOobCategoryKey === 'function')
-                    ? getOobCategoryKey(item)
-                    : ((item._type === 'SUBBASE' || item._type === 'SUB_BASE') ? 'SUBBASE'
-                        : (item._type === 'STD' ? 'STD'
-                            : ((item._type === 'TR' || item._type === 'FL') ? 'TR_FL' : 'SUB')));
-                if (k === 'SUBBASE') oobSb++;
-                else if (k === 'STD') oobStd++;
-                else if (k === 'TR_FL') oobTrFl++;
-                else if (k === 'SUB') oobCmp++;
-            });
-
-            // بناء قوالب الشاشة (الوضع الداكن التفاعلي داخل النافذة)
             const offColors = ['text-sky-400', 'text-emerald-400', 'text-amber-400'];
             const officesTableHtml = officesSummary.map(o =>
-                '<tr class="border-b border-[#1e293b]/70 hover:bg-[#131c31]/70">' +
-                '<td class="py-2 px-2.5 font-extrabold ' + offColors[o.idx] + '">' + o.name + '</td>' +
-                '<td class="py-2 px-2.5 text-center font-bold text-white">' + fmt(o.subs) + '</td>' +
-                '<td class="py-2 px-2.5 text-center font-bold text-cyan-300">' + fmt(o.fdrs) + '</td>' +
-                '<td class="py-2 px-2.5 text-center font-bold text-violet-300">' + fmt(o.mvInt) + '</td>' +
-                '<td class="py-2 px-2.5 text-center font-bold text-emerald-300">' + fmt(o.cmps) + '</td>' +
-                '<td class="py-2 px-2.5 text-center font-bold text-amber-300">' + fmt(o.stdV) + ' <span class="text-[10px] text-gray-400">(' + fmt(o.stdAccs) + ')</span></td>' +
-                '<td class="py-2 px-2.5 text-center font-bold text-emerald-400">' + (o.stdS > 0 ? fmt(o.stdS) + ' ر.س' : '—') + '</td></tr>'
-            ).join('');
+                '<tr class="border-b border-[#1e293b]/70 hover:bg-[#131c31]/70 transition-colors">' +
+                '<td class="py-2.5 px-3 font-extrabold ' + offColors[o.idx] + ' whitespace-nowrap">' + o.name + '</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono font-bold text-white">' + fmt(o.subs) + '</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono font-bold text-cyan-300">' + fmt(o.fdrs) + '</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono font-extrabold text-fuchsia-300">' + fmt(o.mvInt) + '</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono font-bold text-sky-300">' + fmt(o.cmps) + '</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono font-bold text-violet-300">' + fmt(o.stdV) + ' <span class="text-[10px] text-gray-400">(' + fmt(o.stdAccs) + ')</span></td>' +
+                '<td class="py-2.5 px-3 text-center font-mono font-extrabold text-emerald-400">' + (o.stdS > 0 ? fmt(o.stdS) + ' ر.س' : '—') + '</td></tr>'
+            ).join('') +
+                '<tr class="bg-[#131c31]/90 font-black border-t-2 border-sky-500/40">' +
+                '<td class="py-2.5 px-3 text-white">الإجمالي العام للقطاع</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono text-white">' + fmt(totSubs) + '</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono text-cyan-300">' + fmt(totFdr) + '</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono text-fuchsia-300">' + fmt(totMvInt) + '</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono text-sky-300">' + fmt(totCmp) + '</td>' +
+                '<td class="py-2.5 px-3 text-center font-mono text-violet-300">' + fmt(totStdViol) + ' <span class="text-[10px] text-gray-400">(' + fmt(totStdAccs) + ')</span></td>' +
+                '<td class="py-2.5 px-3 text-center font-mono text-emerald-400">' + fmt(totStdSar) + ' ر.س</td></tr>';
 
             const top5FdrHtml = top5Fdr.map((f, i) => {
                 const code = String(f.name || '').match(/B\d{3,4}/i);
-                const clickAttr = code ? ' onclick="closeExecutiveBriefModal();openFeeder360Modal(\'' + code[0].toUpperCase() + '\')" title="اضغط لفتح بطاقة 360° للمغذي"' : '';
-                return '<div' + clickAttr + ' class="flex items-center justify-between bg-[#131c31] hover:bg-[#1a2744] border border-transparent hover:border-violet-500/40 rounded-lg px-3 py-1.5 transition-colors ' + (code ? 'cursor-pointer' : '') + '">' +
-                    '<span class="font-mono font-bold text-white">' + (i + 1) + '. ' + f.name + ' <span class="text-gray-400 font-sans font-normal">(' + f.loc + ')</span></span>' +
-                    '<span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 font-extrabold">' + f.cnt + ' انقطاع</span></div>';
-            }).join('') || '<div class="text-gray-500 text-center py-2">لا توجد بيانات مطابقة للفلتر</div>';
+                const clickAttr = code ? ` onclick="closeExecutiveBriefModal();openFeeder360Modal('${code[0].toUpperCase()}')" title="انقر لفتح بطاقة 360° للمغذي"` : '';
+                return '<div' + clickAttr + ' class="flex items-center justify-between gap-2 bg-[#131c31] hover:bg-[#1a2744] border border-[#1e293b] hover:border-fuchsia-500/50 rounded-xl px-3 py-2 transition-all ' + (code ? 'cursor-pointer' : '') + '">' +
+                    '<div class="min-w-0 flex items-center gap-2"><span class="w-5 h-5 rounded-md bg-fuchsia-500/20 text-fuchsia-300 font-black text-[11px] flex items-center justify-center shrink-0">' + (i + 1) + '</span>' +
+                    '<div class="min-w-0"><div class="font-mono font-extrabold text-white text-xs truncate" dir="ltr">' + f.name + '</div><div class="text-[10.5px] text-gray-400">' + f.loc + '</div></div></div>' +
+                    '<span class="px-2.5 py-1 rounded-lg bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/35 font-black text-[11px] shrink-0">' + f.cnt + ' انقطاع</span></div>';
+            }).join('') || '<div class="text-gray-500 text-center py-3">لا توجد بيانات مطابقة</div>';
 
-            const top5ZonesHtml = top5Zones.map(z => {
-                const sarSpan = z.totalSar > 0 ? ' • <span class="text-emerald-400">' + fmt(z.totalSar) + ' ر.س</span>' : '';
-                return '<div onclick="closeExecutiveBriefModal();switchTab(\'gis\');setTimeout(()=>focusStdZoneOnMap(\'' + z.id + '\'),250);" title="اضغط للتكبير على الزون في الخريطة" class="flex items-center justify-between bg-[#131c31] hover:bg-[#1a2744] border border-transparent hover:border-rose-500/40 rounded-lg px-3 py-1.5 transition-colors cursor-pointer">' +
-                    '<span class="font-bold text-white">' + z.id + ' (' + z.officeShort + ') • ' + z.count + ' حساب</span>' +
-                    '<span class="font-extrabold text-rose-300">' + fmt(z.totalViol) + ' مخالفة' + sarSpan + '</span></div>';
-            }).join('') || '<div class="text-gray-500 text-center py-2">لا توجد زونات متكررة ضمن الفلتر الحالي</div>';
+            const top5ZonesHtml = top5Zones.map((z, i) => {
+                const sarSpan = z.totalSar > 0 ? '<div class="text-[10.5px] font-mono font-bold text-emerald-400">' + fmt(z.totalSar) + ' ر.س</div>' : '';
+                return `<div onclick="closeExecutiveBriefModal();switchTab('gis');setTimeout(()=>focusStdZoneOnMap('${z.id}'),250);" title="انقر للتكبير على الزون في الخريطة" class="flex items-center justify-between gap-2 bg-[#131c31] hover:bg-[#1a2744] border border-[#1e293b] hover:border-rose-500/50 rounded-xl px-3 py-2 transition-all cursor-pointer">` +
+                    '<div class="min-w-0 flex items-center gap-2"><span class="w-5 h-5 rounded-md bg-rose-500/20 text-rose-300 font-black text-[11px] flex items-center justify-center shrink-0">' + (i + 1) + '</span>' +
+                    '<div class="min-w-0"><div class="font-extrabold text-white text-xs">' + z.id + ' — ' + z.officeShort + '</div><div class="text-[10.5px] text-gray-400">' + fmt(z.count) + ' حساب متكرر</div></div></div>' +
+                    '<div class="text-left shrink-0"><div class="font-black text-rose-300 text-xs">' + fmt(z.totalViol) + ' حالة</div>' + sarSpan + '</div></div>';
+            }).join('') || '<div class="text-gray-500 text-center py-3">لا توجد زونات متكررة حالياً</div>';
 
             const top5TrHtml = top5Tr.map((t, i) =>
-                '<div onclick="closeExecutiveBriefModal();focusTransformerOnMap(\'' + t.fl + '\');" title="اضغط لعرض المحول على الخريطة" class="flex items-center justify-between bg-[#131c31] hover:bg-[#1a2744] border border-transparent hover:border-orange-500/40 rounded-lg px-3 py-1.5 transition-colors cursor-pointer">' +
-                '<span class="font-mono font-bold text-white">' + (i + 1) + '. ' + t.fl + ' <span class="text-gray-400 font-sans">(' + t.kva + ' kVA)</span></span>' +
-                '<span class="font-extrabold text-orange-300">' + t.out_total + ' عطل • ' + t.cmp_total + ' شكوى • خطورة ' + t._risk.score + '%</span></div>'
-            ).join('') || '<div class="text-gray-500 text-center py-2">لا توجد محولات محملة ضمن الفلتر الحالي</div>';
-
-            const ongoingHtml = ongoingSj.map(f =>
-                '<span class="inline-block ml-1.5 mb-1 px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 font-mono font-bold text-rose-200">' + f.feeder + ' (' + f.total + ' انقطاع)</span>'
-            ).join('') || '<span class="text-emerald-300">لا توجد حالات قائمة</span>';
-
-            const urgentTasksHtml = urgentOpenTasks.map(t =>
-                '<div class="flex items-center justify-between gap-2 bg-[#131c31] rounded-lg px-2.5 py-1.5">' +
-                '<span class="text-gray-200 truncate"><strong class="text-amber-300 font-mono">' + t.asset + '</strong> — ' + t._desc + '</span>' +
-                '<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">' + t.status + '</span></div>'
-            ).join('') || '<div class="text-emerald-400 font-bold text-center py-1">جميع مهام خطة العمل مكتملة ✓</div>';
+                `<div onclick="closeExecutiveBriefModal();focusTransformerOnMap('${t.fl}');" title="انقر لعرض المحول على الخريطة" class="flex items-center justify-between gap-2 bg-[#131c31] hover:bg-[#1a2744] border border-[#1e293b] hover:border-amber-500/50 rounded-xl px-3 py-2 transition-all cursor-pointer">` +
+                '<div class="min-w-0 flex items-center gap-2"><span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 font-black text-[11px] flex items-center justify-center shrink-0">' + (i + 1) + '</span>' +
+                '<div class="min-w-0"><div class="font-mono font-extrabold text-white text-xs truncate" dir="ltr">' + t.fl + '</div><div class="text-[10.5px] text-gray-400" dir="ltr">' + t.kva + ' kVA • ' + (t.zone || '') + '</div></div></div>' +
+                '<div class="text-left shrink-0"><div class="font-black text-amber-300 text-xs">' + t.out_total + ' عطل • ' + t.cmp_total + ' شكوى</div><div class="text-[10.5px] font-bold text-rose-400">خطورة ' + t._risk.score + '%</div></div></div>'
+            ).join('') || '<div class="text-gray-500 text-center py-3">لا توجد محولات محملة حالياً</div>';
 
             body.innerHTML =
-                '<div class="flex flex-wrap items-center justify-between gap-2 bg-[#0b1120] border border-[#1e293b] rounded-xl p-3 text-xs">' +
-                '<div><span class="text-sky-400 font-extrabold">النطاق:</span><span class="text-white font-bold mr-1">قطاع كهرباء المجاردة • بارق • سبت الجارة</span></div>' +
-                '<div class="text-gray-400">تاريخ الملخص: <strong class="text-white">' + todayStr + '</strong> • تغطية GIS للمعايير: <strong class="text-emerald-400">' + stdGeoPct + '%</strong> • خارج النطاق المعزول: <strong class="text-rose-400">' + fmt(oobTot) + '</strong> سجل</div></div>' +
-
-                '<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-center">' +
-                '<div class="bg-[#0b1120] border border-cyan-500/30 rounded-xl p-2.5"><div class="text-[11px] text-gray-400 font-bold">قاعدة المشتركين</div><div class="text-lg font-black text-cyan-400 mt-0.5">' + fmt(totSubs) + '</div><div class="text-[10px] text-gray-500">داخل النطاق</div></div>' +
-                '<div class="bg-[#0b1120] border border-sky-500/30 rounded-xl p-2.5"><div class="text-[11px] text-gray-400 font-bold">دليل المغذيات</div><div class="text-lg font-black text-sky-400 mt-0.5">' + fmt(totFdr) + '</div><div class="text-[10px] text-gray-500">' + fmt(Math.round(totFdrLen)) + ' كم • ' + fmt(totFdrAuto) + ' مؤتمت</div></div>' +
-                '<div class="bg-[#0b1120] border border-violet-500/30 rounded-xl p-2.5"><div class="text-[11px] text-gray-400 font-bold">انقطاعات MV</div><div class="text-lg font-black text-violet-400 mt-0.5">' + fmt(totMvInt) + '</div><div class="text-[10px] text-gray-500">م/ب ' + data.intFiltered.length + ' • سبت ' + sjIntTot + '</div></div>' +
-                '<div class="bg-[#0b1120] border border-blue-500/30 rounded-xl p-2.5"><div class="text-[11px] text-gray-400 font-bold">بلاغات الأعطال LV</div><div class="text-lg font-black text-blue-400 mt-0.5">' + fmt(totOut) + '</div><div class="text-[10px] text-gray-500">المجاردة وبارق</div></div>' +
-                '<div class="bg-[#0b1120] border border-rose-500/30 rounded-xl p-2.5"><div class="text-[11px] text-gray-400 font-bold">المحولات المحملة</div><div class="text-lg font-black text-rose-400 mt-0.5">' + fmt(data.trFiltered.length) + '</div><div class="text-[10px] text-gray-500">داخل النطاق</div></div>' +
-                '<div class="bg-[#0b1120] border border-emerald-500/30 rounded-xl p-2.5"><div class="text-[11px] text-gray-400 font-bold">الشكاوى</div><div class="text-lg font-black text-emerald-400 mt-0.5">' + fmt(totCmp) + '</div><div class="text-[10px] text-gray-500">3 مكاتب</div></div>' +
-                '<div class="bg-[#0b1120] border border-amber-500/30 rounded-xl p-2.5"><div class="text-[11px] text-gray-400 font-bold">المعايير المضمونة</div><div class="text-lg font-black text-amber-400 mt-0.5">' + fmt(totStdViol) + '</div><div class="text-[10px] text-emerald-400 font-bold">' + fmt(totStdSar) + ' ر.س</div></div></div>' +
-
-                '<div class="bg-[#0b1120] border border-[#1e293b] rounded-xl p-3.5 text-xs">' +
-                '<h4 class="font-extrabold text-sky-300 mb-2 flex items-center justify-between"><span>🏢 ملخص المقارنة التنفيذية بين المكاتب الثلاثة (داخل النطاق النظيف)</span><span class="text-[10px] text-gray-400 no-print">اضغط على أي عنصر بالأسفل للانتقال المباشر</span></h4>' +
-                '<div class="overflow-x-auto"><table class="w-full text-right border-collapse"><thead><tr class="border-b border-[#1e293b] text-[11px] text-gray-400 bg-[#131c31]/70">' +
-                '<th class="py-2 px-2.5">المركز / المكتب</th><th class="py-2 px-2.5 text-center">المشتركون</th><th class="py-2 px-2.5 text-center">المغذيات</th><th class="py-2 px-2.5 text-center">انقطاعات MV</th><th class="py-2 px-2.5 text-center">الشكاوى</th><th class="py-2 px-2.5 text-center">مخالفات المعايير (حساب)</th><th class="py-2 px-2.5 text-center">التعويضات (ر.س)</th></tr></thead><tbody>' + officesTableHtml + '</tbody></table></div></div>' +
-
-                '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">' +
-                '<div class="bg-[#0b1120] border border-[#1e293b] rounded-xl p-3.5 space-y-2"><h4 class="font-extrabold text-violet-300 flex items-center justify-between"><span>⚡ أخطر 5 مغذيات في الانقطاعات الطارئة (MV)</span><span class="text-[10px] text-gray-400 no-print">انقر لبطاقة 360°</span></h4><div class="space-y-1.5">' + top5FdrHtml + '</div></div>' +
-                '<div class="bg-[#0b1120] border border-[#1e293b] rounded-xl p-3.5 space-y-2"><h4 class="font-extrabold text-rose-300 flex items-center justify-between"><span>🎯 أخطر 5 زونات تكرار المعايير (&gt;3 مرات)</span><span class="text-[10px] text-emerald-400">إجمالي التعويضات: ' + fmt(totStdSar) + ' ر.س</span></h4><div class="space-y-1.5">' + top5ZonesHtml + '</div></div>' +
-                '<div class="bg-[#0b1120] border border-[#1e293b] rounded-xl p-3.5 space-y-2"><h4 class="font-extrabold text-orange-300 flex items-center justify-between"><span>🔥 أخطر 5 محولات محملة (أولوية ترقية وتخفيف)</span><span class="text-[10px] text-gray-400 no-print">انقر للخريطة</span></h4><div class="space-y-1.5">' + top5TrHtml + '</div></div>' +
-                '<div class="bg-[#0b1120] border border-[#1e293b] rounded-xl p-3.5 space-y-2.5"><h4 class="font-extrabold text-emerald-300">✅ أداء سبت الجارة + الحالات القائمة وخطة العمل</h4>' +
-                '<div class="bg-rose-500/10 border border-rose-500/30 rounded-lg p-2.5 space-y-1.5"><div class="font-bold text-rose-300">🔴 حالات قائمة «لازال» بسبت الجارة (' + ongoingSj.length + ') • ذروة أكتوبر 24 | نوفمبر 0:</div><div>' + ongoingHtml + '</div><div class="text-[11px] text-gray-300">أبرز سببين (65.6%): احتراق النهاية الطرفية (23) + عطل غير ظاهر (19).</div></div>' +
-                '<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-2.5 space-y-2"><div class="flex items-center justify-between"><div class="font-bold text-emerald-300">تقدم خطة العمل التشغيلية (' + atDone + ' مكتمل • ' + atProg + ' قيد التنفيذ • ' + atTodo + ' لم يبدأ):</div><div class="text-xl font-black text-emerald-400">' + atPct + '%</div></div><div class="space-y-1">' + urgentTasksHtml + '</div></div></div></div>' +
-
-                '<div class="bg-[#0b1120] border border-rose-500/30 rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-2">' +
-                '<div><span class="font-extrabold text-rose-300">🛡️ ملخص العزل التلقائي «خارج النطاق»:</span> <span class="text-gray-300 mr-1">تم عزل <strong class="text-white">' + fmt(oobTot) + '</strong> سجل خارج حدود القطاع (مشتركون: <strong class="text-cyan-300">' + fmt(oobSb) + '</strong> • معايير: <strong class="text-amber-300">' + fmt(oobStd) + '</strong> • محولات/FL: <strong class="text-orange-300">' + fmt(oobTrFl) + '</strong> • شكاوى: <strong class="text-emerald-300">' + fmt(oobCmp) + '</strong>) لتبقى الخريطة والمؤشرات دقيقة 100%.</span></div>' +
-                '<button type="button" onclick="closeExecutiveBriefModal();switchTab(\'out_of_bounds\');" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 font-bold cursor-pointer no-print">فتح قسم خارج النطاق ↗</button></div>';
-
-            // تجهيز ورقة الطباعة التنفيذية المستقلة (#exec-print-sheet — صفحة A4 واحدة فائقة الوضوح)
-            const printSheet = document.getElementById('exec-print-sheet');
-            if (printSheet) {
-                const pOffRows = officesSummary.map(o =>
-                    '<tr>' +
-                    '<td style="font-weight:900;color:#0f172a;">' + o.name + '</td>' +
-                    '<td>' + fmt(o.subs) + '</td>' +
-                    '<td>' + fmt(o.fdrs) + '</td>' +
-                    '<td style="color:#4c1d95;">' + fmt(o.mvInt) + '</td>' +
-                    '<td style="color:#065f46;">' + fmt(o.cmps) + '</td>' +
-                    '<td style="color:#92400e;">' + fmt(o.stdV) + ' <span style="color:#64748b;font-weight:600;">(' + fmt(o.stdAccs) + ')</span></td>' +
-                    '<td style="color:#047857;font-weight:900;">' + (o.stdS > 0 ? fmt(o.stdS) + ' ر.س' : '—') + '</td></tr>'
-                ).join('');
-
-                const pFdrRows = top5Fdr.map((f, i) =>
-                    '<div class="ep-row"><span><strong>' + (i + 1) + '. ' + f.name + '</strong> <span style="color:#475569;">(' + f.loc + ')</span></span><span class="ep-pill ep-pill-violet">' + f.cnt + ' انقطاع</span></div>'
-                ).join('');
-
-                const pZoneRows = top5Zones.map(z =>
-                    '<div class="ep-row"><span><strong>' + z.id + ' (' + z.officeShort + ')</strong> • ' + z.count + ' حساب</span><span class="ep-pill ep-pill-rose">' + fmt(z.totalViol) + ' مخالفة' + (z.totalSar > 0 ? ' • ' + fmt(z.totalSar) + ' ر.س' : '') + '</span></div>'
-                ).join('');
-
-                const pTrRows = top5Tr.map((t, i) =>
-                    '<div class="ep-row"><span><strong>' + (i + 1) + '. ' + t.fl + '</strong> <span style="color:#475569;">(' + t.kva + ' kVA)</span></span><span class="ep-pill ep-pill-amber">' + t.out_total + ' عطل • ' + t.cmp_total + ' شكوى • خطورة ' + t._risk.score + '%</span></div>'
-                ).join('');
-
-                const pOngoingBadges = ongoingSj.map(f =>
-                    '<span class="ep-pill ep-pill-rose" style="display:inline-block;margin:2px 0 0 4px;">' + f.feeder + ' (' + f.total + ' انقطاع)</span>'
-                ).join('') || 'لا توجد حالات قائمة';
-
-                const pTaskRows = urgentOpenTasks.map(t => {
-                    const shortDesc = t._desc.length > 68 ? (t._desc.slice(0, 65) + '...') : t._desc;
-                    const pCls = t.status === 'قيد التنفيذ' ? 'ep-pill-amber' : 'ep-pill-slate';
-                    return '<div class="ep-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>' + t.asset + '</strong> — ' + shortDesc + '</span><span class="ep-pill ' + pCls + '">' + t.status + '</span></div>';
-                }).join('') || '<div class="ep-row" style="justify-content:center;color:#047857;font-weight:800;">جميع مهام خطة العمل مكتملة ✓</div>';
-
-                printSheet.innerHTML =
-                    '<div class="ep-header">' +
-                        '<div><h1>الملخص التنفيذي — منظومة راصد الشبكة</h1><p>خلاصة شاملة من صفحة واحدة لأهم مؤشرات ومخاطر قطاع كهرباء المجاردة • بارق • سبت الجارة</p></div>' +
-                        '<div class="ep-meta"><div>التاريخ: <strong>' + todayStr + '</strong></div><div>تغطية GIS للمعايير: <strong>' + stdGeoPct + '%</strong> | خارج النطاق: <strong>' + fmt(oobTot) + '</strong></div></div>' +
+                // 1. البانر الفاخر + بطاقات المحاور الخمسة (مطابقة لصورة 2)
+                '<div class="eb-lux-hero rounded-2xl p-4 sm:p-5 space-y-4">' +
+                    '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-500/25 pb-3">' +
+                        '<div class="flex items-center gap-2">' +
+                            '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>' +
+                            '<h4 class="text-sm sm:text-base font-black text-white">' + axesData.title + '</h4>' +
+                        '</div>' +
+                        '<span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40">' + axesData.badge + '</span>' +
                     '</div>' +
 
-                    '<div class="ep-kpis">' +
-                        '<div class="ep-kpi" style="border-top-color:#0284c7;"><div class="ep-kpi-lbl">المشتركون</div><div class="ep-kpi-val">' + fmt(totSubs) + '</div><div class="ep-kpi-sub">داخل النطاق</div></div>' +
-                        '<div class="ep-kpi" style="border-top-color:#0891b2;"><div class="ep-kpi-lbl">دليل المغذيات</div><div class="ep-kpi-val">' + fmt(totFdr) + '</div><div class="ep-kpi-sub">' + fmt(Math.round(totFdrLen)) + ' كم • ' + fmt(totFdrAuto) + ' مؤتمت</div></div>' +
-                        '<div class="ep-kpi" style="border-top-color:#6d28d9;"><div class="ep-kpi-lbl">انقطاعات MV</div><div class="ep-kpi-val" style="color:#5b21b6 !important;">' + fmt(totMvInt) + '</div><div class="ep-kpi-sub">م/ب ' + data.intFiltered.length + ' • سبت ' + sjIntTot + '</div></div>' +
-                        '<div class="ep-kpi" style="border-top-color:#1d4ed8;"><div class="ep-kpi-lbl">بلاغات LV</div><div class="ep-kpi-val">' + fmt(totOut) + '</div><div class="ep-kpi-sub">المجاردة وبارق</div></div>' +
-                        '<div class="ep-kpi" style="border-top-color:#be123c;"><div class="ep-kpi-lbl">محولات محملة</div><div class="ep-kpi-val" style="color:#be123c !important;">' + fmt(data.trFiltered.length) + '</div><div class="ep-kpi-sub">داخل النطاق</div></div>' +
-                        '<div class="ep-kpi" style="border-top-color:#047857;"><div class="ep-kpi-lbl">الشكاوى</div><div class="ep-kpi-val" style="color:#047857 !important;">' + fmt(totCmp) + '</div><div class="ep-kpi-sub">3 مكاتب</div></div>' +
-                        '<div class="ep-kpi" style="border-top-color:#b45309;"><div class="ep-kpi-lbl">المعايير المضمونة</div><div class="ep-kpi-val" style="color:#b45309 !important;">' + fmt(totStdViol) + '</div><div class="ep-kpi-sub" style="color:#047857 !important;">' + fmt(totStdSar) + ' ر.س</div></div>' +
-                    '</div>' +
-
-                    '<div class="ep-box">' +
-                        '<div class="ep-box-title"><span>ملخص المقارنة التنفيذية بين المكاتب الثلاثة (داخل النطاق النظيف)</span><span class="ep-box-tag">بيانات 2026 المحدّثة</span></div>' +
-                        '<table class="ep-table"><thead><tr><th>المركز / المكتب</th><th>المشتركون</th><th>المغذيات</th><th>انقطاعات MV</th><th>الشكاوى</th><th>مخالفات المعايير (حساب)</th><th>التعويضات (ر.س)</th></tr></thead><tbody>' + pOffRows + '</tbody></table>' +
-                    '</div>' +
-
-                    '<div class="ep-grid-2">' +
-                        '<div class="ep-box" style="margin-bottom:0;"><div class="ep-box-title"><span>أخطر 5 مغذيات في الانقطاعات الطارئة (MV)</span><span class="ep-pill ep-pill-violet">أولوية صيانة</span></div>' + pFdrRows + '</div>' +
-                        '<div class="ep-box" style="margin-bottom:0;"><div class="ep-box-title"><span>أخطر 5 زونات تكرار المعايير (&gt;3 مرات)</span><span class="ep-box-tag">وفر: ' + fmt(totStdSar) + ' ر.س</span></div>' + pZoneRows + '</div>' +
-                    '</div>' +
-
-                    '<div class="ep-grid-2">' +
-                        '<div class="ep-box" style="margin-bottom:0;"><div class="ep-box-title"><span>أخطر 5 محولات محملة (أولوية ترقية وتخفيف)</span><span class="ep-pill ep-pill-amber">حسب الخطورة</span></div>' + pTrRows + '</div>' +
-                        '<div class="ep-box" style="margin-bottom:0;">' +
-                            '<div class="ep-box-title"><span>أداء سبت الجارة وخطة العمل التشغيلية</span><span class="ep-pill ep-pill-green">الإنجاز: ' + atPct + '% (' + atDone + '/' + atTot + ')</span></div>' +
-                            '<div class="ep-alert"><strong>حالات قائمة «لازال» بسبت الجارة (' + ongoingSj.length + ')</strong> • ذروة أكتوبر: 24 | نوفمبر: 0<br>' + pOngoingBadges + '<div style="margin-top:2px;color:#334155;">أبرز سببين (65.6%): احتراق النهاية الطرفية (23) + عطل غير ظاهر (19).</div></div>' +
-                            pTaskRows +
+                    '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-center">' +
+                        '<div class="eb-axis-card border border-fuchsia-500/40">' +
+                            '<div class="text-xs font-extrabold text-fuchsia-300">انقطاعات MV قسري</div>' +
+                            '<div class="text-3xl font-black text-white font-mono my-1.5">' + axesData.mvVal + '</div>' +
+                            '<div class="text-[11px] text-gray-400 font-semibold">' + axesData.mvSub + '</div>' +
+                        '</div>' +
+                        '<div class="eb-axis-card border border-amber-500/40">' +
+                            '<div class="text-xs font-extrabold text-amber-300">أعطال LV (بؤر FL)</div>' +
+                            '<div class="text-3xl font-black text-amber-300 font-mono my-1.5">' + axesData.lvVal + '</div>' +
+                            '<div class="text-[11px] text-gray-400 font-semibold">' + axesData.lvSub + '</div>' +
+                        '</div>' +
+                        '<div class="eb-axis-card border border-sky-500/40">' +
+                            '<div class="text-xs font-extrabold text-sky-300">شكاوى القسري MV/LV</div>' +
+                            '<div class="text-3xl font-black text-sky-300 font-mono my-1.5">' + axesData.cmpVal + '</div>' +
+                            '<div class="text-[11px] text-gray-400 font-semibold">' + axesData.cmpSub + '</div>' +
+                        '</div>' +
+                        '<div class="eb-axis-card border border-rose-500/40">' +
+                            '<div class="text-xs font-extrabold text-rose-300">المحولات المحملة</div>' +
+                            '<div class="text-3xl font-black text-rose-300 font-mono my-1.5">' + axesData.trVal + '</div>' +
+                            '<div class="text-[11px] text-gray-400 font-semibold">' + axesData.trSub + '</div>' +
+                        '</div>' +
+                        '<div class="eb-axis-card border border-violet-500/40 sm:col-span-2 lg:col-span-1">' +
+                            '<div class="text-xs font-extrabold text-violet-300">المعايير المضمونة MV/LV</div>' +
+                            '<div class="text-3xl font-black text-violet-300 font-mono my-1.5">' + axesData.stdVal + '</div>' +
+                            '<div class="text-[11px] text-emerald-400 font-bold font-mono">' + axesData.stdSub + '</div>' +
                         '</div>' +
                     '</div>' +
 
-                    '<div class="ep-footer">' +
-                        '<div><strong>ملخص العزل التلقائي «خارج النطاق»:</strong> تم عزل <strong>' + fmt(oobTot) + '</strong> سجل خارج حدود القطاع (مشتركون: <strong>' + fmt(oobSb) + '</strong> • معايير: <strong>' + fmt(oobStd) + '</strong> • محولات/FL: <strong>' + fmt(oobTrFl) + '</strong> • شكاوى: <strong>' + fmt(oobCmp) + '</strong>) لتبقى الخريطة والمؤشرات دقيقة 100%.</div>' +
-                        '<div style="white-space:nowrap;font-weight:800;color:#334155;">راصد الشبكة</div>' +
-                    '</div>';
+                    // شريط الموثوقية القسرية والأصول والمقاولين
+                    '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-2 border-t border-sky-500/20 text-center text-xs">' +
+                        '<div class="bg-[#0b1120]/80 border border-[#1e293b] rounded-xl p-2"><span class="text-[10.5px] text-gray-400 block">SAIFI قسري</span><strong class="text-sm font-black text-sky-300 font-mono">' + saifiF + '</strong> <span class="text-[10px] text-emerald-400 font-mono">' + saifiP + '%</span></div>' +
+                        '<div class="bg-[#0b1120]/80 border border-[#1e293b] rounded-xl p-2"><span class="text-[10.5px] text-gray-400 block">SAIDI قسري</span><strong class="text-sm font-black text-emerald-300 font-mono">' + saidiF + ' د</strong> <span class="text-[10px] text-emerald-400 font-mono">' + saidiP + '%</span></div>' +
+                        '<div class="bg-[#0b1120]/80 border border-[#1e293b] rounded-xl p-2"><span class="text-[10.5px] text-gray-400 block">MAIFI لحظي</span><strong class="text-sm font-black text-violet-300 font-mono">' + maifiF + '</strong> <span class="text-[10px] text-emerald-400 font-mono">' + maifiP + '%</span></div>' +
+                        '<div class="bg-[#0b1120]/80 border border-[#1e293b] rounded-xl p-2"><span class="text-[10.5px] text-gray-400 block">قاعدة المشتركين</span><strong class="text-sm font-black text-cyan-300 font-mono">' + fmt(totSubs) + '</strong></div>' +
+                        '<div class="bg-[#0b1120]/80 border border-[#1e293b] rounded-xl p-2"><span class="text-[10.5px] text-gray-400 block">المغذيات والأتمتة</span><strong class="text-sm font-black text-white font-mono">' + fmt(totFdr) + '</strong> <span class="text-[10px] text-cyan-400">(' + fmt(totFdrAuto) + ' مؤتمت)</span></div>' +
+                        '<div class="bg-[#0b1120]/80 border border-[#1e293b] rounded-xl p-2"><span class="text-[10.5px] text-gray-400 block">المقاولون والعمالة</span><strong class="text-sm font-black text-amber-300 font-mono">' + ctdList.length + ' مقاول</strong> <span class="text-[10px] text-gray-400">(' + fmt(ctdWorkersTot) + ')</span></div>' +
+                    '</div>' +
+                '</div>' +
+
+                // 2. جدول المقارنة التنفيذية للمكاتب الثلاثة
+                '<div class="bg-[#0b1120] border border-[#1e293b] rounded-2xl p-4 text-xs shadow-lg">' +
+                    '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+                        '<h4 class="text-sm font-black text-sky-300">🏢 المقارنة التنفيذية بين المكاتب الثلاثة (تغطية GIS: ' + stdGeoPct + '%)</h4>' +
+                        '<span class="text-[11px] text-gray-400">الحالات القسرية MV/LV والمعايير المعوّضة فقط</span>' +
+                    '</div>' +
+                    '<div class="overflow-x-auto"><table class="w-full min-w-[660px] text-right border-collapse"><thead><tr class="border-b border-[#1e293b] text-[11px] text-gray-300 bg-[#131c31]">' +
+                        '<th class="py-2.5 px-3">المركز / المكتب</th><th class="py-2.5 px-3 text-center">المشتركون</th><th class="py-2.5 px-3 text-center">المغذيات</th><th class="py-2.5 px-3 text-center">انقطاعات MV قسري</th><th class="py-2.5 px-3 text-center">شكاوى القسري</th><th class="py-2.5 px-3 text-center">المعايير المعوّضة (حساب)</th><th class="py-2.5 px-3 text-center">صافي التعويضات (ر.س)</th></tr></thead><tbody>' + officesTableHtml + '</tbody></table></div>' +
+                '</div>' +
+
+                // 3. شبكة الأولويات الحرجة الثلاثية النظيفة (بدون سبت الجارة لازال وبدون خطة العمل وبدون خارج النطاق)
+                '<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">' +
+                    '<div class="bg-[#0b1120] border border-fuchsia-500/30 rounded-2xl p-4 space-y-2.5 shadow-lg"><h4 class="font-black text-fuchsia-300 flex items-center justify-between text-xs sm:text-sm"><span>⚡ أخطر 5 مغذيات MV قسري</span><span class="text-[10px] text-gray-400 no-print">انقر لـ 360°</span></h4><div class="space-y-2">' + top5FdrHtml + '</div></div>' +
+                    '<div class="bg-[#0b1120] border border-rose-500/30 rounded-2xl p-4 space-y-2.5 shadow-lg"><h4 class="font-black text-rose-300 flex items-center justify-between text-xs sm:text-sm"><span>🎯 أخطر 5 زونات معايير</span><span class="text-[10px] text-emerald-400 font-mono">' + fmt(totStdSar) + ' ر.س</span></h4><div class="space-y-2">' + top5ZonesHtml + '</div></div>' +
+                    '<div class="bg-[#0b1120] border border-amber-500/30 rounded-2xl p-4 space-y-2.5 shadow-lg"><h4 class="font-black text-amber-300 flex items-center justify-between text-xs sm:text-sm"><span>🔥 أخطر 5 محولات محملة</span><span class="text-[10px] text-gray-400 no-print">انقر للخريطة</span></h4><div class="space-y-2">' + top5TrHtml + '</div></div>' +
+                '</div>';
+
+            // تجهيز ورقة الطباعة التنفيذية المستقلة A4 (نظيفة تماماً بدون العناصر المحذوفة)
+            const printSheet = document.getElementById('exec-print-sheet');
+            if (printSheet) {
+                const pOffRows = officesSummary.map(o =>
+                    '<tr><td style="font-weight:900;color:#0f172a;">' + o.name + '</td><td>' + fmt(o.subs) + '</td><td>' + fmt(o.fdrs) + '</td><td style="color:#86198f;">' + fmt(o.mvInt) + '</td><td style="color:#0369a1;">' + fmt(o.cmps) + '</td><td style="color:#6d28d9;">' + fmt(o.stdV) + ' (' + fmt(o.stdAccs) + ')</td><td style="color:#047857;font-weight:900;">' + fmt(o.stdS) + ' ر.س</td></tr>'
+                ).join('');
+                const pFdrRows = top5Fdr.map((f, i) => '<div class="ep-row"><span><strong>' + (i + 1) + '. ' + f.name + '</strong> (' + f.loc + ')</span><span class="ep-pill ep-pill-violet">' + f.cnt + ' انقطاع</span></div>').join('');
+                const pZoneRows = top5Zones.map(z => '<div class="ep-row"><span><strong>' + z.id + ' (' + z.officeShort + ')</strong> • ' + z.count + ' حساب</span><span class="ep-pill ep-pill-rose">' + fmt(z.totalViol) + ' حالة • ' + fmt(z.totalSar) + ' ر.س</span></div>').join('');
+                const pTrRows = top5Tr.map((t, i) => '<div class="ep-row"><span dir="ltr"><strong>' + (i + 1) + '. ' + t.fl + '</strong> (' + t.kva + ' kVA)</span><span class="ep-pill ep-pill-amber">' + t.out_total + ' عطل • ' + t._risk.score + '%</span></div>').join('');
+
+                printSheet.innerHTML =
+                    '<div class="ep-header">' +
+                        '<div><h1>الملخص التنفيذي القيادي — منظومة راصد الشبكة</h1><p>قطاع كهرباء المجاردة • بارق • سبت الجارة — بيانات الانقطاعات القسرية MV/LV والمعايير المعوّضة</p></div>' +
+                        '<div class="ep-meta"><div>التاريخ: <strong>' + todayStr + '</strong></div><div>SAIFI قسري: <strong>' + saifiF + '</strong> | SAIDI قسري: <strong>' + saidiF + ' د</strong></div></div>' +
+                    '</div>' +
+                    '<div class="ep-kpis-5">' +
+                        '<div class="ep-kpi" style="border-top-color:#a21caf;"><div class="ep-kpi-lbl">انقطاعات MV قسري</div><div class="ep-kpi-val" style="color:#86198f !important;">' + axesData.mvVal + '</div><div class="ep-kpi-sub">' + axesData.mvSub + '</div></div>' +
+                        '<div class="ep-kpi" style="border-top-color:#d97706;"><div class="ep-kpi-lbl">أعطال LV (بؤر FL)</div><div class="ep-kpi-val" style="color:#b45309 !important;">' + axesData.lvVal + '</div><div class="ep-kpi-sub">' + axesData.lvSub + '</div></div>' +
+                        '<div class="ep-kpi" style="border-top-color:#0284c7;"><div class="ep-kpi-lbl">شكاوى القسري MV/LV</div><div class="ep-kpi-val" style="color:#0369a1 !important;">' + axesData.cmpVal + '</div><div class="ep-kpi-sub">' + axesData.cmpSub + '</div></div>' +
+                        '<div class="ep-kpi" style="border-top-color:#be123c;"><div class="ep-kpi-lbl">المحولات المحملة</div><div class="ep-kpi-val" style="color:#be123c !important;">' + axesData.trVal + '</div><div class="ep-kpi-sub">' + axesData.trSub + '</div></div>' +
+                        '<div class="ep-kpi" style="border-top-color:#6d28d9;"><div class="ep-kpi-lbl">المعايير المضمونة MV/LV</div><div class="ep-kpi-val" style="color:#5b21b6 !important;">' + axesData.stdVal + '</div><div class="ep-kpi-sub" style="color:#047857 !important;">' + axesData.stdSub + '</div></div>' +
+                    '</div>' +
+                    '<div class="ep-box">' +
+                        '<div class="ep-box-title"><span>المقارنة التنفيذية بين المكاتب الثلاثة</span><span class="ep-box-tag">تغطية GIS: ' + stdGeoPct + '% • ' + ctdList.length + ' مقاول</span></div>' +
+                        '<table class="ep-table"><thead><tr><th>المركز / المكتب</th><th>المشتركون</th><th>المغذيات</th><th>انقطاعات MV قسري</th><th>شكاوى القسري</th><th>المعايير المعوّضة (حساب)</th><th>التعويضات (ر.س)</th></tr></thead><tbody>' + pOffRows + '</tbody></table>' +
+                    '</div>' +
+                    '<div class="ep-grid-3">' +
+                        '<div class="ep-box" style="margin-bottom:0;"><div class="ep-box-title"><span>أخطر 5 مغذيات MV قسري</span></div>' + pFdrRows + '</div>' +
+                        '<div class="ep-box" style="margin-bottom:0;"><div class="ep-box-title"><span>أخطر 5 زونات معايير</span></div>' + pZoneRows + '</div>' +
+                        '<div class="ep-box" style="margin-bottom:0;"><div class="ep-box-title"><span>أخطر 5 محولات محملة</span></div>' + pTrRows + '</div>' +
+                    '</div>' +
+                    '<div class="ep-footer"><div>منظومة راصد الشبكة — قطاع المجاردة وبارق وسبت الجارة • تقرير تنفيذي معتمد للبيانات القسرية MV/LV</div><div style="font-weight:800;color:#334155;">v7.9</div></div>';
             }
 
-            const sarNote = totStdSar ? ' (تعويضات ' + fmt(totStdSar) + ' ر.س)' : '';
-            window._EXEC_BRIEF_DATA = { todayStr, totSubs, totFdr, totFdrLen, totFdrAuto, totMvInt, totOut, trCnt: data.trFiltered.length, totCmp, totStdViol, totStdAccs, totStdSar, stdGeoPct, oobTot, oobSb, oobStd, oobTrFl, oobCmp, officesSummary, top5Fdr, top5Zones, top5Tr, ongoingSj, atDone, atProg, atTodo, atTot, atPct };
+            window._EXEC_BRIEF_DATA = { todayStr, totSubs, totFdr, totFdrLen, totFdrAuto, totMvInt, mvAffectedFeeders, totOut, flCount, trCnt: data.trFiltered.length, trOutSum, totCmp, totCmpSubs, totStdViol, totStdAccs, totStdSar, stdGeoPct, saifiF, saidiF, maifiF, ctdCount: ctdList.length, ctdWorkersTot, officesSummary, top5Fdr, top5Zones, top5Tr };
 
             window._EXEC_BRIEF_WA = [
-                '📊 *الملخص التنفيذي الكامل — راصد الشبكة (قطاع المجاردة • بارق • سبت الجارة)*',
-                '📅 ' + todayStr,
+                '📊 *الملخص التنفيذي القيادي — راصد الشبكة (المجاردة • بارق • سبت الجارة)*',
+                '📅 ' + todayStr + ' | بيانات الانقطاعات القسرية MV/LV فقط',
                 '━━━━━━━━━━━━━━',
-                '• المشتركون (داخل النطاق): ' + fmt(totSubs) + ' (المجاردة ' + fmt(officesSummary[0].subs) + ' • بارق ' + fmt(officesSummary[1].subs) + ' • سبت الجارة ' + fmt(officesSummary[2].subs) + ')',
-                '• المغذيات والأتمتة: ' + fmt(totFdr) + ' مغذياً (' + fmt(Math.round(totFdrLen)) + ' كم • ' + fmt(totFdrAuto) + ' معدة مؤتمتة)',
-                '• الانقطاعات الطارئة MV: ' + fmt(totMvInt) + ' (المجاردة/بارق ' + data.intFiltered.length + ' • سبت الجارة ' + sjIntTot + ')',
-                '• بلاغات الأعطال LV: ' + fmt(totOut),
-                '• المحولات المحملة: ' + fmt(data.trFiltered.length),
-                '• شكاوى المشتركين: ' + fmt(totCmp),
-                '• مخالفات المعايير المضمونة: ' + fmt(totStdViol) + ' (' + fmt(totStdAccs) + ' حساب • تغطية GIS ' + stdGeoPct + '%)' + sarNote,
-                '• معزول خارج النطاق: ' + fmt(oobTot) + ' سجل (مشتركون ' + fmt(oobSb) + ' • معايير ' + fmt(oobStd) + ' • محولات/FL ' + fmt(oobTrFl) + ' • شكاوى ' + fmt(oobCmp) + ')',
+                '⚡ *انقطاعات MV قسري:* ' + axesData.mvVal + ' (' + axesData.mvSub + ')',
+                '🔧 *أعطال LV (بؤر FL):* ' + axesData.lvVal + ' (' + axesData.lvSub + ')',
+                '📞 *شكاوى القسري MV/LV:* ' + axesData.cmpVal + ' (' + axesData.cmpSub + ')',
+                '🔥 *المحولات المحملة:* ' + axesData.trVal + ' (' + axesData.trSub + ')',
+                '🛡️ *المعايير المضمونة MV/LV (معوّضة):* ' + axesData.stdVal + ' (' + axesData.stdSub + ')',
+                '📈 *الموثوقية القسرية:* SAIFI ' + saifiF + ' (' + saifiP + '%) • SAIDI ' + saidiF + ' د (' + saidiP + '%) • MAIFI ' + maifiF,
                 '━━━━━━━━━━━━━━',
                 '⚡ *أخطر 5 مغذيات MV:* ' + top5Fdr.map(f => f.name + ' (' + f.cnt + ')').join(' • '),
-                '🎯 *أخطر 5 زونات معايير:* ' + top5Zones.map(z => z.id + ' ' + z.officeShort + ' (' + z.totalViol + ' مخالفة)').join(' • '),
-                '🔥 *أخطر 3 محولات محملة:* ' + top5Tr.slice(0, 3).map(t => t.fl + ' (' + t._risk.score + '%)').join(' • '),
-                '🔴 *حالات قائمة (لازال) سبت الجارة:* ' + (ongoingSj.map(f => f.feeder).join(' • ') || 'لا يوجد'),
-                '✅ *إنجاز خطة العمل:* ' + atDone + '/' + atTot + ' (' + atPct + '%)'
+                '🎯 *أخطر 5 زونات معايير:* ' + top5Zones.map(z => z.id + ' ' + z.officeShort + ' (' + z.totalViol + ' حالة)').join(' • '),
+                '🔥 *أخطر 3 محولات محملة:* ' + top5Tr.slice(0, 3).map(t => t.fl + ' (' + t._risk.score + '%)').join(' • ')
             ].join('\n');
 
             modal.classList.remove('hidden');
@@ -9725,9 +9847,10 @@
                 { "المؤشر": "شكاوى المشتركين", "القيمة": d.totCmp },
                 { "المؤشر": "مخالفات المعايير المضمونة", "القيمة": d.totStdViol },
                 { "المؤشر": "تعويضات المعايير (ر.س)", "القيمة": d.totStdSar },
-                { "المؤشر": "سجلات معزولة خارج النطاق", "القيمة": d.oobTot },
-                { "المؤشر": "تفصيل خارج النطاق (مشتركون/معايير/محولات/شكاوى)", "القيمة": d.oobSb + ' / ' + d.oobStd + ' / ' + d.oobTrFl + ' / ' + d.oobCmp },
-                { "المؤشر": "نسبة إنجاز خطة العمل %", "القيمة": d.atPct + "%" }
+                { "المؤشر": "SAIFI قسري (2026)", "القيمة": d.saifiF },
+                { "المؤشر": "SAIDI قسري (دقيقة 2026)", "القيمة": d.saidiF },
+                { "المؤشر": "MAIFI لحظي (2026)", "القيمة": d.maifiF },
+                { "المؤشر": "المقاولون المسجلون (إجمالي العمالة)", "القيمة": d.ctdCount + ' مقاول (' + d.ctdWorkersTot + ' عامل)' }
             ];
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(kpiRows), "ملخص_المؤشرات");
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(d.officesSummary.map(o => ({
@@ -16019,38 +16142,41 @@
         </div>
     </div>
 
-    <!-- نافذة الملخص التنفيذي من صفحة واحدة (Executive Brief Modal) -->
-    <div id="exec-brief-modal" onclick="if(event.target===this)closeExecutiveBriefModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5">
-        <div class="exec-brief-card bg-[#131c31] border border-violet-500/45 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="p-4 border-b border-[#1e293b] flex flex-wrap items-center justify-between gap-3 bg-[#0b1120]/85">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/40 flex items-center justify-center text-violet-300">
-                        <i data-lucide="file-check-2" class="w-5 h-5"></i>
+    <!-- نافذة الملخص التنفيذي القيادي الفاخر (v7.9 Executive Brief Modal) -->
+    <div id="exec-brief-modal" onclick="if(event.target===this)closeExecutiveBriefModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-2.5 sm:p-5">
+        <div class="exec-brief-card bg-[#0d1527] border border-sky-500/45 rounded-2xl max-w-6xl w-full max-h-[93vh] flex flex-col shadow-[0_25px_70px_rgba(0,0,0,0.75)] overflow-hidden">
+            <div class="eb-hdr-bar p-4 sm:px-6 border-b border-sky-500/30 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#0f172a] via-[#131c31] to-sky-950/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500/30 to-amber-500/25 border border-sky-400/50 flex items-center justify-center text-sky-300 shrink-0 shadow-lg">
+                        <i data-lucide="award" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <h3 class="text-base sm:text-lg font-black text-white">الملخص التنفيذي — اجتماع الإدارة الأسبوعي</h3>
-                        <p class="text-[11px] text-gray-400">خلاصة شاملة من صفحة واحدة لأهم مؤشرات ومخاطر قطاع المجاردة وبارق وسبت الجارة</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-base sm:text-lg font-black text-white tracking-tight">الملخص التنفيذي القيادي — قطاع المجاردة</h3>
+                            <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/45">بيانات قسرية MV/LV فقط</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 mt-0.5">المجاردة • بارق • سبت الجارة — خلاصة المحاور الخمسة وأولويات التدخل</p>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 no-print">
-                    <button type="button" onclick="copyExecutiveBriefWA()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-green-500/20 hover:bg-green-500/30 text-green-300 border border-green-500/40 text-xs font-bold cursor-pointer">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 no-print">
+                    <button type="button" onclick="copyExecutiveBriefWA()" class="eb-hdr-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-400/50 text-xs font-extrabold cursor-pointer transition-all">
                         <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        <span>نسخ للواتساب</span>
+                        <span>نسخ واتساب</span>
                     </button>
-                    <button type="button" onclick="exportExecutiveBriefExcel()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold cursor-pointer">
+                    <button type="button" onclick="exportExecutiveBriefExcel()" class="eb-hdr-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600/25 hover:bg-teal-600/40 text-teal-200 border border-teal-400/50 text-xs font-extrabold cursor-pointer transition-all">
                         <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-                        <span>تصدير Excel</span>
+                        <span>Excel</span>
                     </button>
-                    <button type="button" onclick="printExecutiveBrief()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold cursor-pointer">
+                    <button type="button" onclick="printExecutiveBrief()" class="eb-hdr-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 text-sky-200 border border-sky-400/50 text-xs font-extrabold cursor-pointer transition-all">
                         <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                        <span>طباعة / PDF</span>
+                        <span>طباعة A4</span>
                     </button>
-                    <button type="button" onclick="closeExecutiveBriefModal()" class="p-1.5 rounded-lg bg-[#131c31] hover:bg-rose-500/20 text-gray-400 hover:text-rose-300 cursor-pointer">
+                    <button type="button" onclick="closeExecutiveBriefModal()" class="eb-hdr-btn p-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/40 cursor-pointer transition-all" title="إغلاق">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
-            <div id="exec-brief-body" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
+            <div id="exec-brief-body" class="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-4"></div>
         </div>
     </div>
 
@@ -16235,10 +16361,10 @@
     (function () {
         "use strict";
 
-        const V7_VERSION = "v7.8";
+        const V7_VERSION = "v7.9.1";
         const V7_FRESHNESS_KEY = "rasid_v7_data_freshness";
         const V7_THEME_KEY = "rasid_v7_theme";
-        let DATA_FRESHNESS_TEXT = "2 ديسمبر 2026 - تنقية القسري MV/LV وعزل الزون 100% (v7.8)";
+        let DATA_FRESHNESS_TEXT = "3 ديسمبر 2026 - ترقية الملخص والعرض التنفيذي (v7.9)";
         let _v7DeferredInstallPrompt = null;
         let _v7AllTablesCollapsed = false;
         let _v7ClusteringEnabled = true;
@@ -16287,11 +16413,17 @@
             } else {
                 if (typeof showToast === "function") showToast("تمت العودة للوضع التشغيلي الكامل");
             }
+            if (isOn && typeof updateMap === "function" && typeof getFilteredDatasets === "function") {
+                try { updateMap(getFilteredDatasets(), false); } catch (_) {}
+            }
             setTimeout(() => {
-                if (typeof map !== "undefined" && map && map.invalidateSize) map.invalidateSize();
+                if (typeof map !== "undefined" && map && map.invalidateSize) {
+                    map.invalidateSize(true);
+                    setTimeout(() => { try { map.invalidateSize(true); } catch (_) {} }, 280);
+                }
                 v7RefreshAllChartSizes();
                 if (typeof safeLucide === "function") safeLucide();
-            }, 120);
+            }, 150);
         };
 
         function v7RefreshAllChartSizes() {
@@ -19182,7 +19314,36 @@
                 });
                 qSel.innerHTML = opts.join("");
             }
+            // مزامنة لوحة المحاور الـ 5 داخل وضع العرض التنفيذي (v7.9)
+            if (stats) {
+                const setEz = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                setEz("v79-exec-zone-title", isIsolated
+                    ? (SELECTED_ZONE_IDS.size > 0
+                        ? `🎯 ملخص ما بداخل ${SELECTED_ZONE_IDS.size} زون محدد فقط (المحاور الـ 5 القسرية)`
+                        : "🎯 ملخص ما بداخل نطاق الزونات النشطة فقط (المحاور الـ 5 القسرية)")
+                    : "🌐 ملخص المحاور الخمسة القسرية على الخريطة (القطاع بالكامل)");
+                setEz("v79-ez-mv-cnt", f(stats.mvIncidents));
+                setEz("v79-ez-mv-sub", `${f(stats.mvFeeders)} مغذي داخل النطاق`);
+                setEz("v79-ez-lv-cnt", f(stats.lvOutages));
+                setEz("v79-ez-lv-sub", `${f(stats.lvHotspots)} بؤرة أعطال FL`);
+                setEz("v79-ez-cmp-cnt", f(stats.cmpCount));
+                setEz("v79-ez-cmp-sub", `${f(stats.cmpSubs)} مشترك`);
+                setEz("v79-ez-tr-cnt", f(stats.trCount));
+                setEz("v79-ez-tr-sub", `${f(stats.trOutages)} عطل مرتبط`);
+                setEz("v79-ez-std-cnt", f(stats.stdViol));
+                setEz("v79-ez-std-sub", `${f(stats.stdAccounts)} حساب • ${f(stats.stdSar)} ر.س`);
+            }
+            const ezChk = document.getElementById("v79-exec-chk-isolate");
+            if (ezChk) ezChk.checked = !!appState.zoneScopeOnly;
+            const ezSel = document.getElementById("v79-exec-sel-zone");
+            if (ezSel && qSel) ezSel.innerHTML = qSel.innerHTML;
             if (typeof safeLucide === "function") safeLucide();
+        };
+
+        window.scrollToExecZonesPanel = function () {
+            const el = document.getElementById("v79-exec-zones-panel");
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            setTimeout(() => { if (typeof map !== "undefined" && map) map.invalidateSize(true); }, 250);
         };
 
         window.exportInsideZoneExcel = function () {

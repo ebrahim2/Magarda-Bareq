@@ -1,5 +1,5 @@
-// Service Worker - Operational Performance Dashboard (v7.8)
-const CACHE_NAME = 'ops-dashboard-cache-v7.8';
+// Service Worker - Operational Performance Dashboard (v7.9.1)
+const CACHE_NAME = 'ops-dashboard-cache-v7.9.1';
 
 const PRECACHE_ASSETS = [
   './',
